@@ -32,7 +32,7 @@ The code here allows for a given input configuration, i.e. boundary condition, t
 in order to verify that the expected number of particles matches the continuous case (or the ModPool case -- again, see the paper for clarification) for a high enough number of runs.
 
 In the special case of a 2-D graph of length 4 in either dimension we can use
-the --print option to generate helpful 4x4 diagrams of the evolution of the graph. This has proved very useful for debugging. With minor modification, one can use this approach to observe any 4-by-4 quadrant of a graph (or a 2-D 4x4 slice of some larger graph). Also, various  modules beginning with "Export" are used to obtain matrix representations of 2-D graphs, which also proved to be very handy. Testing any set of dynamics was done by way  of integrating the squared error w.r.t. the continuous (floating-point) case corresponding to any initial configuration and number of time steps. (This is is refered to as chi-squared in the code.)
+the --print option to generate helpful 4x4 diagrams of the evolution of the graph. This has proven to be very useful for debugging. With minor modification, one can use this approach to observe any 4-by-4 quadrant of a graph (or a 2-D 4x4 slice of some larger graph). Also, various  modules beginning with "Export" are used to obtain matrix representations of 2-D graphs, which also proved to be very handy. Testing any set of dynamics was done by way  of integrating the squared error w.r.t. the continuous (floating-point) case corresponding to any initial configuration and number of time steps. (This is is referred to as chi-squared in the code.)
 
 The  ModPool version is also computed along with any whorl-regularized attempt, so that the convergence  of the Fermi dynamics can be compared to the
 more straightforward ModPool (Bose)  version.
@@ -45,7 +45,7 @@ Here is a sample script for observing chi-squared error inside ipython (replace 
 
 As explained further in the internal tutorial, the final data elements in each output line give the overall error of the chosen model (and, if appropriate, the ModPool model) to allow the user to measure the sum-squared-errr between the continuous "exact" case and the chosen dynamics (and if the latter requires Z-tokens, the same error term is calculated for the ModPool dynamics, which involve no Z-tokens, but whose amplitudes can be arbitrarily large in any run).
 
-Note there is an ExportDimGraph() function that puts amplitudes (or z-token amplitudes or ModPool-control-amplitudes) into a matrix for easier analysis. In particular execute the folliwng to inspect the "correct" wave values (based on floating-point iteration of the discrete wave equation), the observed particle-count approximation (i.e. Monte Carlo estimate), and the corresponding approximation one gets by way of ModPool dynamics:
+Note there is an ExportDimGraph() function that puts amplitudes (or z-token amplitudes or ModPool-control-amplitudes) into a matrix for easier analysis. In particular execute the following to inspect the "correct" wave values (based on floating-point iteration of the discrete wave equation), the observed particle-count approximation (i.e. Monte Carlo estimate), and the corresponding approximation one gets by way of ModPool dynamics:
 
     sumamparraycont
     np.round(np.sum((sumampallctl/float(NRuns))[:,:,:],2),3)
