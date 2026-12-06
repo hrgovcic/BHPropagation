@@ -73,7 +73,7 @@ Then, the following commands are executed so as to plot N_abs with time:
     plt.show()
 
 (If the dynamics involves Z-tokens, You can also substitute 'absarr' with 'absarrz' to 
-plot the total number of Z-tokens instead).
+plot the total number of Z-tokens instead.)
 
 You can also calculate the growth by way of a log-log plot:
 
